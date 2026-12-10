@@ -46,6 +46,17 @@ npm run generate:types       # after changing collections or globals
 npm run generate:importmap   # after adding admin components
 ```
 
+## Password recovery
+
+Payload handles password resets through its built-in authentication. Email delivery uses the Resend HTTP API.
+
+1. Verify the sending domain in [Resend](https://resend.com/domains).
+2. Create a sending API key and set `RESEND_API_KEY` in Railway (or the local environment).
+3. Set `RESEND_FROM_EMAIL` to an address on the verified domain, such as `noreply@xmphdalf.dev`.
+4. Ensure `NEXT_PUBLIC_SERVER_URL` is the public site origin, then test the forgot-password flow at `/admin`.
+
+Never commit API keys. Without a key, email delivery fails explicitly rather than logging reset links.
+
 ## Database changes
 
 Local dev pushes schema changes straight to the database. For production, create a migration and commit it:

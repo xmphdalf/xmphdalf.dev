@@ -11,6 +11,7 @@ import { Users } from "./collections/Users";
 import { Appearance } from "./globals/Appearance";
 import { Profile } from "./globals/Profile";
 import { migrations } from "./migrations";
+import { resendEmail } from "./email/resend";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -49,6 +50,7 @@ export default buildConfig({
   collections: [Posts, Media, Users],
   globals: [Profile, Appearance],
   editor: lexicalEditor(),
+  email: resendEmail,
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
