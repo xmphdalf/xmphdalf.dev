@@ -92,7 +92,7 @@ export function blogJsonLd(profile: Profile, posts: PostSummary[]) {
     "@type": "Blog",
     "@id": `${url}#blog`,
     url,
-    name: `${profile.name} — Blog`,
+    name: `${profile.name} | Blog`,
     isPartOf: { "@id": `${SITE_URL}/#website` },
     author: authorNode(profile),
     blogPost: posts.map((post) => ({

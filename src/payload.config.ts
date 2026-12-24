@@ -39,7 +39,7 @@ export default buildConfig({
     meta: {
       title: "Admin",
       titleSuffix: "| xmphdalf.dev",
-      icons: [{ rel: "icon", type: "image/svg+xml", url: "/admin-icon.svg" }],
+      icons: [{ rel: "icon", type: "image/svg+xml", url: "/icon.svg" }],
       defaultOGImageType: "off",
       openGraph: { siteName: SITE_NAME, description: "Admin" },
     },

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const [profile, post] = await Promise.all([getProfile(), getPost(slug, draft)]);
   if (!post) return {};
 
-  const title = `${post.title} — ${profile.name}`;
+  const title = `${post.title} | ${profile.name}`;
   const description = post.excerpt ?? undefined;
   const url = `${SITE_URL}${postPath(post.slug)}`;
   return {

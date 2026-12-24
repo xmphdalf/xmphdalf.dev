@@ -29,7 +29,7 @@ const plexMono = IBM_Plex_Mono({
 // Defined here, next to opengraph-image.tsx, so the generated image is used.
 export async function generateMetadata(): Promise<Metadata> {
   const [profile, posts] = await Promise.all([getProfile(), getPublishedPosts()]);
-  const title = profile.headline ? `${profile.name} — ${profile.headline}` : profile.name;
+  const title = profile.headline ? `${profile.name} | ${profile.headline}` : profile.name;
   const description = summary(profile.bio) ?? profile.headline ?? undefined;
 
   return {
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: "/", types: feedLinks(profile.name, posts.length > 0) },
-    icons: { icon: "/favicon.ico" },
+    icons: { icon: "/icon.svg" },
     openGraph: {
       type: "profile",
       url: SITE_URL,

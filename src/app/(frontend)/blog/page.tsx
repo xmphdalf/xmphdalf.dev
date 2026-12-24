@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [profile, posts] = await Promise.all([getProfile(), getPublishedPosts()]);
-  const title = `Blog — ${profile.name}`;
+  const title = `Blog | ${profile.name}`;
   const description = `Writing by ${profile.name}${profile.headline ? `, ${profile.headline}` : ""}.`;
   return {
     title,

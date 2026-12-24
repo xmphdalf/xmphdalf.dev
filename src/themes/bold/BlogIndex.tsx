@@ -38,7 +38,7 @@ export default function BoldBlogIndex({ profile, posts }: BlogIndexProps) {
         {postsByYear(posts).map(({ year, posts: group }) => (
           <section key={year ?? "undated"} className="year grid" aria-labelledby={`y${year ?? "undated"}`}>
             <h2 id={`y${year ?? "undated"}`} className="year-num">
-              {year ?? "—"}
+              {year ?? "-"}
             </h2>
             <ol className="entries">
               {group.map((post) => {

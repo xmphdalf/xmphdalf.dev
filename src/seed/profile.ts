@@ -16,7 +16,7 @@ const techholding = {
  */
 export const profileSeed: ProfileSeed = {
   name: "Mihir Lathiya",
-  headline: "Senior Software Engineer — GenAI & Full Stack",
+  headline: "Senior Software Engineer - GenAI & Full Stack",
   bio: "Senior software engineer with 4+ years at Techholding, working mainly in Node.js and TypeScript. I build RAG and LLM applications on AWS Bedrock, after years of moving legacy Rails services to Node.js and React.",
   email: "mihirlathiya.work@gmail.com",
   availability: "both",
