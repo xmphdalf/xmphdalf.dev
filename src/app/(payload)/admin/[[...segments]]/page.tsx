@@ -15,8 +15,12 @@ type Args = {
   }>
 }
 
-export const generateMetadata = ({ params, searchParams }: Args): Promise<Metadata> =>
-  generatePageMetadata({ config, params, searchParams })
+// The built-in 404 metadata ignores admin.meta, so apply it here.
+export const generateMetadata = async ({ params, searchParams }: Args): Promise<Metadata> => {
+  const metadata = await generatePageMetadata({ config, params, searchParams })
+  const { icons, openGraph } = (await config).admin.meta as Metadata
+  return { ...metadata, icons, openGraph: { ...metadata.openGraph, ...openGraph } }
+}
 
 const Page = ({ params, searchParams }: Args) =>
   RootPage({ config, params, searchParams, importMap })

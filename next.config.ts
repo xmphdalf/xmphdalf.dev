@@ -6,6 +6,7 @@ import { fileURLToPath } from "url";
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Payload 3.x admin isn't fully compatible with these yet. Revisit on Payload 4.
   cacheComponents: false,
   partialPrefetching: false,

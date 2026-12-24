@@ -1,6 +1,11 @@
 // Keep admin styling minimal. Payload's own theme variables do most of the work,
 // so light and dark mode keep working without extra overrides.
 @layer payload {
+  .admin-logo {
+    font-size: 1.75rem;
+    font-weight: 600;
+  }
+
   .mini-dashboard {
     --mini-gap: calc(var(--base) * 1);
     --mini-radius: var(--style-radius-m);

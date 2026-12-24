@@ -12,6 +12,7 @@ import { Appearance } from "./globals/Appearance";
 import { Profile } from "./globals/Profile";
 import { migrations } from "./migrations";
 import { resendEmail } from "./email/resend";
+import { SITE_NAME } from "./lib/site";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -38,8 +39,15 @@ export default buildConfig({
     meta: {
       title: "Admin",
       titleSuffix: "| xmphdalf.dev",
+      icons: [{ rel: "icon", type: "image/svg+xml", url: "/admin-icon.svg" }],
+      defaultOGImageType: "off",
+      openGraph: { siteName: SITE_NAME, description: "Admin" },
     },
     components: {
+      graphics: {
+        Icon: "/components/admin/Icon#Icon",
+        Logo: "/components/admin/Logo#Logo",
+      },
       views: {
         dashboard: {
           Component: "/components/admin/Dashboard#Dashboard",
@@ -51,6 +59,11 @@ export default buildConfig({
   globals: [Profile, Appearance],
   editor: lexicalEditor(),
   email: resendEmail,
+  i18n: {
+    translations: {
+      en: { general: { payloadSettings: "Admin Settings" } },
+    },
+  },
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
