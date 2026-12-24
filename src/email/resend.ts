@@ -51,7 +51,8 @@ export const resendEmail: EmailAdapter = () => {
 
       // Never include email bodies, reset tokens or credentials in error logs.
       if (!response.ok) {
-        throw new Error(`Resend email delivery failed (HTTP ${response.status}).`);
+        const reason = await response.text();
+        throw new Error(`Resend email delivery failed (HTTP ${response.status}): ${reason}`);
       }
 
       return response.json();
