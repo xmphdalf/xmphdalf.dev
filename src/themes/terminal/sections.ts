@@ -9,7 +9,7 @@ import type { SectionLink } from "./SiteChrome";
 export function terminalSections(profile: Profile, hasPosts: boolean): SectionLink[] {
   const skills = (profile.skills ?? []).filter((group) => group.items?.length);
   return [
-    { id: "about", file: "about.md" },
+    { id: "readme", file: "README.md" },
     ...(profile.experience?.length ? [{ id: "experience", file: "experience.log" }] : []),
     ...(profile.clients?.length ? [{ id: "clients", file: "client-work.md" }] : []),
     ...(hasPosts ? [{ id: "writing", file: "writing.log" }] : []),

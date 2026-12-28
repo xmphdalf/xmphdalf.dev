@@ -19,7 +19,7 @@ const colors = {
 type Card = {
   /** Top bar, e.g. "~/mihir-lathiya". */
   path: string;
-  /** File tab, e.g. "about.md". */
+  /** File tab, e.g. "README.md". */
   tab: string;
   /** Small line above the title. */
   kicker?: string | null;

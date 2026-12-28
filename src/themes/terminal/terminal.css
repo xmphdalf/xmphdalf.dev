@@ -340,7 +340,7 @@ html:where([data-site-theme="terminal"]) {
   font: 600 1.05rem/1.4 var(--sans);
 }
 
-/* About */
+/* README */
 
 :where(:root[data-site-theme="terminal"]) .hero {
   padding-top: 6rem;
