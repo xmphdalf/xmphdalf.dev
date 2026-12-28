@@ -417,7 +417,7 @@ export interface Profile {
    */
   headline?: string | null;
   /**
-   * A short introduction in plain text. Leave a blank line to start a new paragraph.
+   * A short introduction in plain text. Leave a blank line to start a new paragraph. {years} and {company} fill in from your current role.
    */
   bio?: string | null;
   location?: string | null;

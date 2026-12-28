@@ -4,6 +4,8 @@ import { anyone, authenticated } from "../access/authenticated";
 import { rowLabel } from "../fields/rowLabel";
 import { urlField } from "../fields/url";
 import { revalidateSite } from "../hooks/revalidateSite";
+import { currentTenure, hasBioPlaceholder } from "../lib/bio";
+import type { Profile as ProfileData } from "../payload-types";
 
 const yearField = (
   name: string,
@@ -67,8 +69,13 @@ export const Profile: GlobalConfig = {
             {
               name: "bio",
               type: "textarea",
+              validate: (value: string | null | undefined, { data }: { data: Partial<ProfileData> }) =>
+                !hasBioPlaceholder(value) ||
+                currentTenure(data.experience) !== null ||
+                "{years} and {company} need a role marked as current with a start year or month.",
               admin: {
-                description: "A short introduction in plain text. Leave a blank line to start a new paragraph.",
+                description:
+                  "A short introduction in plain text. Leave a blank line to start a new paragraph. {years} and {company} fill in from your current role.",
               },
             },
             {

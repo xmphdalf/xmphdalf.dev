@@ -7,6 +7,7 @@ import * as migration_20261017_081000_fill_profile_clients from './20261017_0810
 import * as migration_20261017_090000_update_wme_role_and_credly from './20261017_090000_update_wme_role_and_credly';
 import * as migration_20261017_105853_designs from './20261017_105853_designs';
 import * as migration_20261125_073633_blog_posts from './20261125_073633_blog_posts';
+import * as migration_20261228_091500_dynamic_bio from './20261228_091500_dynamic_bio';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261125_073633_blog_posts.up,
     down: migration_20261125_073633_blog_posts.down,
-    name: '20261125_073633_blog_posts'
+    name: '20261125_073633_blog_posts',
+  },
+  {
+    up: migration_20261228_091500_dynamic_bio.up,
+    down: migration_20261228_091500_dynamic_bio.down,
+    name: '20261228_091500_dynamic_bio'
   },
 ];
