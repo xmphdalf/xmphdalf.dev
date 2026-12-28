@@ -14,7 +14,7 @@ export default async function OpengraphImage() {
   const profile = await getProfile();
   return renderOgImage({
     path: `~/${slugify(profile.name)}`,
-    tab: "README.md",
+    tab: "about.md",
     kicker: profile.headline,
     title: profile.name,
   });

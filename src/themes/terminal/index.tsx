@@ -120,11 +120,11 @@ export default function TerminalTheme({ profile, posts }: HomeProps) {
       links={chromeLinks(profile, resume?.url)}
     >
       <main id="main" className="main">
-        <section id="readme" className="pane hero" aria-labelledby="readme-title">
-          <p className="tab mono">README.md</p>
+        <section id="about" className="pane hero" aria-labelledby="about-title">
+          <p className="tab mono">about.md</p>
           {photo ? <Image className="photo" src={photo.url} alt={photo.alt} width={144} height={144} priority /> : null}
           {profile.headline ? <p className="mono muted">{profile.headline}</p> : null}
-          <h1 id="readme-title">{profile.name}</h1>
+          <h1 id="about-title">{profile.name}</h1>
           {bio.map((text) => (
             <p key={text} className="lede">
               {text}
